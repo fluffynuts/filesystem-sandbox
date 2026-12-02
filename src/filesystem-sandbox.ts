@@ -266,7 +266,7 @@ export class Sandbox {
                     result.stdout.push(d.toString());
                 });
                 child.on("close", code => {
-                    result.code = code;
+                    result.code = code ?? -1;
                     return code
                         ? reject(makeSpawnErrorFor(result, command, args, options))
                         : resolve(result);

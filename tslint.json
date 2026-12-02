@@ -3,12 +3,14 @@
     "extends": [
         "tslint:recommended"
     ],
-    "jsRules": {
-    },
+    "jsRules": true,
     "rules": {
         "quotemark": [ true, "double"],
         "one-variable-per-declaration": false,
         "no-console": false
+    },
+    "linterOptions": {
+        "exclude": ["dist/**"]
     },
     "rulesDirectory": []
 }
