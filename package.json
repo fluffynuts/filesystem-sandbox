@@ -10,11 +10,12 @@
     "index.d.ts"
   ],
   "scripts": {
-    "pretest": "rimraf .jest-cache",
+    "pretest": "npm run clear-jest-cache",
     "test": "jest",
-    "posttest": "rimraf .jest-cache",
+    "posttest": "npm run clear-jest-cache",
+    "clear-jest-cache": "node -e \"require('fs').rmSync('.jest-cache', { recursive: true, force: true })\"",
     "prebuild": "run-p clean-dist generate-index",
-    "clean-dist": "rimraf dist",
+    "clean-dist": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
     "generate-index": "node generate-index.js",
     "build": "run-p tsc lint",
     "autobuild": "nodemon -V -w src -w tests -e ts -x \"run-s -s build autobuild-message\"",
@@ -52,7 +53,6 @@
     "jest": "^28.1.1",
     "lodash": "^4.17.15",
     "nodemon": "^2.0.4",
-    "rimraf": "^6.1.4",
     "ts-jest": "^28.0.4",
     "tslint": "^6.1.2",
     "typescript": "^4.6.2",
