@@ -4,9 +4,20 @@ import * as os from "os";
 import * as path from "path";
 import { promisify } from "util";
 
-const run = promisify(execFile);
+const execFileAsync = promisify(execFile);
 const repoRoot = path.resolve(__dirname, "..");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+
+async function run(command: string, args: string[], options: { cwd: string }) {
+    try {
+        return await execFileAsync(command, args, options);
+    } catch (e: any) {
+        // execFile's own message omits the output, which is where the reason is
+        throw new Error(
+            `${ command } ${ args.join(" ") } failed (in ${ options.cwd }):\n${ e.stdout }\n${ e.stderr }`
+        );
+    }
+}
 
 // Installs the real packed artifact into a throwaway consumer project, so that
 // breakage which only exists in what we publish (wrong dist layout, missing
@@ -23,11 +34,9 @@ describe(`packaged artifact`, () => {
 
         await run(process.execPath, ["generate-index.js"], { cwd: repoRoot });
         await run(process.execPath, [tscPath()], { cwd: repoRoot });
-        const pack = await run(
-            npm,
-            ["pack", "--silent", "--pack-destination", workspace],
-            { cwd: repoRoot }
-        );
+        // packed from inside the workspace: npm 6 (node 14) has no --pack-destination
+        // and exits non-zero when given it
+        const pack = await run(npm, ["pack", "--silent", repoRoot], { cwd: workspace });
         const tarball = path.join(workspace, lastLine(pack.stdout));
 
         const pkg = require("../package.json");
