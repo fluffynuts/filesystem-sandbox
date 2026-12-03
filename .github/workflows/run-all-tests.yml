@@ -1,19 +1,23 @@
 name: Tests
 
 on:
-  push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
+  # called by release.yml, which only publishes when these pass; or run by hand
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   main:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       # destruction tests can interact with others
-      # so we li
+      # so we limit the test workers
       MAX_WORKERS: 1
     strategy:
+      fail-fast: false
       matrix:
         node-version: [ '14', '22', '24' ]
     steps:
