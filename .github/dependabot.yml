@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # Major bumps are deliberate here: dev tooling is held back on purpose to keep
+    # node 14 working (@types/node 14, jest 28, eslint 7, ...), so don't propose them.
+    ignore:
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]
+    # one PR per ecosystem and kind, so a week of updates is one review, not a dozen.
+    # Security updates are not grouped by this: they still get their own PR.
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        update-types: [ minor, patch ]
+      production-dependencies:
+        dependency-type: production
+        update-types: [ minor, patch ]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns: [ "*" ]
