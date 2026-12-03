@@ -53,15 +53,17 @@
     "jest": "^28.1.1",
     "lodash": "^4.17.15",
     "nodemon": "^3.1.14",
+    "npm-run-all2": "^9.1.0",
+    "semver": "^7.8.6",
     "ts-jest": "^28.0.4",
     "tslint": "^6.1.2",
     "typescript": "^4.6.2",
-    "yafs": "^1.48.0",
     "zarro": "^2.3.14"
   },
   "dependencies": {
     "debug": "^4.4.1",
-    "pure-uuid": "^1.6.2"
+    "pure-uuid": "^1.6.2",
+    "yafs": "^1.48.0"
   },
   "overrides": {
     "nodemon": {
